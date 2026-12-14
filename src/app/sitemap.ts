@@ -27,8 +27,8 @@ const FICHE_PRIORITY: Record<string, number> = {
  * Dates = dernier commit de contenu de chaque page, au format AAAA-MM-JJ.
  */
 const STATIC_LASTMOD: Record<string, string> = {
-  "/": "2026-12-07",
-  "/par-ou-commencer": "2026-10-19",
+  "/": "2026-12-14",
+  "/par-ou-commencer": "2026-12-14",
   "/fiches": "2026-12-07",
   "/quizzes": "2026-10-19",
   "/mentions-legales": "2026-08-07",
@@ -40,8 +40,8 @@ const STATIC_LASTMOD: Record<string, string> = {
 const QUIZ_LASTMOD: Record<string, string> = {
   "alimentation-croquettes": "2026-08-06",
   "assurance-sante-beagle": "2026-08-06",
-  "collier-gps": "2026-10-31",
-  "harnais-beagle": "2026-10-31",
+  "collier-gps": "2026-12-14",
+  "harnais-beagle": "2026-12-14",
   "jouets-occupation": "2026-10-31",
   "pret-a-adopter": "2026-10-31",
   "risque-obesite": "2026-10-19",
