@@ -334,7 +334,7 @@ export default async function FichePage({ params }: PageProps) {
                         );
                       })}
                     </div>
-                  ) : (
+                  ) : section.bullets.length ? (
                   <ul className="prose-readable measure-wide mt-6 space-y-3.5">
                     {section.bullets.map((bullet) => (
                       <li
@@ -351,7 +351,18 @@ export default async function FichePage({ params }: PageProps) {
                       </li>
                     ))}
                   </ul>
-                  )}
+                  ) : null}
+
+                  {(section.furtherReading ?? [])
+                    .filter((item) => item.beforeAttention)
+                    .map((item, i) => (
+                      <AttentionBox
+                        key={`further-before-${section.id}-${i}`}
+                        className="mt-6"
+                        title={item.title}
+                        text={item.text}
+                      />
+                    ))}
 
                   {section.attention && (
                     <AttentionBox
@@ -360,6 +371,17 @@ export default async function FichePage({ params }: PageProps) {
                       text={section.attention.text}
                     />
                   )}
+
+                  {(section.furtherReading ?? [])
+                    .filter((item) => !item.beforeAttention)
+                    .map((item, i) => (
+                      <AttentionBox
+                        key={`further-after-${section.id}-${i}`}
+                        className="mt-6"
+                        title={item.title}
+                        text={item.text}
+                      />
+                    ))}
 
                   {/* Plus de grilles produits en milieu de fiche : une seule
                       sélection en bas de page. Renvois quiz / tips en MDX. */}

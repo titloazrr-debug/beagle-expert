@@ -122,10 +122,15 @@ export function parseFicheBody(
     const bullets: string[] = [];
     const blocks: FicheBlock[] = [];
     let attention: FicheSection["attention"];
+    const furtherReading: NonNullable<FicheSection["furtherReading"]> = [];
     const ctaLines: string[] = [];
     let inAttention = false;
     let attentionTitle = "Attention";
     let attentionBuf: string[] = [];
+    let inFurther = false;
+    let furtherTitle = "Pour aller plus loin";
+    let furtherBuf: string[] = [];
+    let furtherBeforeAttention = false;
     let inCta = false;
     let inTable = false;
 
@@ -140,18 +145,35 @@ export function parseFicheBody(
       inAttention = false;
     };
 
+    const flushFurther = () => {
+      const text = decodeEntities(
+        furtherBuf.join(" ").replace(/\s+/g, " ").trim()
+      );
+      if (inFurther && text) {
+        furtherReading.push({
+          title: furtherTitle,
+          text,
+          beforeAttention: furtherBeforeAttention,
+        });
+      }
+      furtherBuf = [];
+      inFurther = false;
+    };
+
     for (let i = 1; i < lines.length; i++) {
       const raw = lines[i];
       const line = raw.trim();
 
       if (!line || line === "---") {
         if (inAttention) flushAttention();
+        if (inFurther) flushFurther();
         continue;
       }
 
       // Sous-titre CTA
       if (/^###\s*CTA\s*produit/i.test(line)) {
         if (inAttention) flushAttention();
+        if (inFurther) flushFurther();
         inCta = true;
         inTable = false;
         continue;
@@ -159,24 +181,45 @@ export function parseFicheBody(
 
       if (/^###\s+/.test(line)) {
         if (inAttention) flushAttention();
+        if (inFurther) flushFurther();
         inCta = false;
         const heading = decodeEntities(line.replace(/^###\s+/, "").replace(/\*\*/g, "").trim());
         if (heading) blocks.push({ type: "h3", text: heading });
         continue;
       }
 
-      // Blockquote attention
+      // Blockquote : Attention / Point clé / Bon à savoir, ou Pour aller plus loin.
+      // Le titre peut être seul sur sa ligne, avec ou sans les deux espaces
+      // finaux du saut de ligne markdown (variante budget-equipement).
       if (line.startsWith(">")) {
         inCta = false;
         const content = line.replace(/^>\s?/, "").trim();
+        const furtherMatch = content.match(
+          /^\*\*(Pour aller plus loin)\*\*\s*(.*)$/i
+        );
+        if (furtherMatch) {
+          if (inAttention) flushAttention();
+          if (inFurther) flushFurther();
+          inFurther = true;
+          furtherTitle = furtherMatch[1];
+          furtherBeforeAttention = !attention;
+          if (furtherMatch[2]) furtherBuf.push(furtherMatch[2]);
+          continue;
+        }
         const titleMatch = content.match(
           /^\*\*(Attention|Bon à savoir|Point clé|Point cle)\*\*\s*(.*)$/i
         );
         if (titleMatch) {
+          if (inFurther) flushFurther();
           if (inAttention) flushAttention();
           inAttention = true;
           attentionTitle = titleMatch[1];
           if (titleMatch[2]) attentionBuf.push(titleMatch[2]);
+          continue;
+        }
+        if (inFurther) {
+          // Conserver liens et gras : InlineText les rend tels quels.
+          furtherBuf.push(content);
           continue;
         }
         if (inAttention) {
@@ -187,8 +230,9 @@ export function parseFicheBody(
           );
         }
         continue;
-      } else if (inAttention) {
-        flushAttention();
+      } else if (inAttention || inFurther) {
+        if (inAttention) flushAttention();
+        if (inFurther) flushFurther();
       }
 
       // Tableau markdown → puces "Col1 : val"
@@ -253,6 +297,7 @@ export function parseFicheBody(
     }
 
     if (inAttention) flushAttention();
+    if (inFurther) flushFurther();
 
     // Match CTA product names → productIds
     const productIds: string[] = [];
@@ -268,7 +313,14 @@ export function parseFicheBody(
 
     // Limit bullets for scannability (keep tables full-ish)
     const finalBullets = bullets.filter(Boolean).slice(0, 12);
-    if (!finalBullets.length && !attention && !productIds.length) continue;
+    if (
+      !finalBullets.length &&
+      !attention &&
+      !furtherReading.length &&
+      !productIds.length
+    ) {
+      continue;
+    }
 
     sections.push({
       id: slugify(titleLine) || `section-${sections.length + 1}`,
@@ -277,9 +329,12 @@ export function parseFicheBody(
         ? finalBullets
         : attention
           ? [attention.text]
-          : ["Voir le détail ci-dessous."],
+          : furtherReading.length
+            ? []
+            : ["Voir le détail ci-dessous."],
       blocks: blocks.length ? blocks : undefined,
       attention,
+      furtherReading: furtherReading.length ? furtherReading : undefined,
       productIds: productIds.length ? productIds : undefined,
       ctaLines: ctaLines.length ? ctaLines : undefined,
     });
