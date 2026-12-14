@@ -478,5 +478,37 @@
       "Sans séchage et contrôle régulier, l’effet préventif diminue"
     ],
     "bestFor": "Tous les Beagles (oreilles tombantes), surtout en climat humide, après natation, ou dès les premiers signes de démangeaisons."
+  },
+  {
+    "id": "arquivet-bois-de-cerf",
+    "name": "ARQUIVET Bois de Cerf Naturel",
+    "category": "jouet",
+    "shortDescription": "Bois de cerf naturel Arquivet, en plusieurs tailles. Mastication longue et très dure : la fiche explique le risque pour les dents.",
+    "recommendation": "Le bois de cerf Arquivet occupe longtemps un chien qui aime mâcher. C’est un objet très dur : les sources vétérinaires de cette fiche le citent parmi les mastications liées à des fractures dentaires, surtout chez un chiot, un chien âgé ou un mâcheur qui force. À réserver à un Beagle adulte qui mâche doucement, sous surveillance.",
+    "affiliateUrl": "https://www.zoomalia.com/animalerie/arquivet-bois-de-cerf-naturel-4-tailles-disponibles-p-42738.html",
+    "ctaLabel": "Voir le bois de cerf sur Zoomalia",
+    "imageEmoji": "🦌",
+    "badge": "Mastication dure",
+    "tags": [
+      "bois-de-cerf",
+      "mastication",
+      "jouet",
+      "education"
+    ],
+    "categories": [
+      "education",
+      "jouets"
+    ],
+    "advantages": [
+      "Peut occuper longtemps un chien qui aime mâcher",
+      "Sent peu",
+      "Plusieurs tailles sur la fiche Zoomalia"
+    ],
+    "disadvantages": [
+      "Objet très dur : les vétérinaires le citent parmi les mastications liées à des fractures dentaires",
+      "Risque plus élevé pour un chiot, un chien âgé ou un mâcheur qui force",
+      "Le test de l’ongle décrit dans la fiche reste le bon réflexe"
+    ],
+    "bestFor": "Un Beagle adulte qui mâche doucement, et seulement sous surveillance."
   }
 ]

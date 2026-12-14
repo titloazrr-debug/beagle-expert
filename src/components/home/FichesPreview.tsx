@@ -14,13 +14,16 @@ const FICHE_PRIORITY = [
   "sante",
   "alimentation",
   "budget-equipement",
+  "prix-chiot-beagle",
   "assurance-chien-beagle",
   "education-comportement",
   "collier-gps-beagle",
   "solitude-aboiements-destruction",
   "jouets-beagle-destructeur",
+  "bois-de-cerf-beagle",
   "soins-entretien",
   "histoire-standard",
+  "poids-taille-beagle",
 ];
 
 export function FichesPreview({ fiches }: FichesPreviewProps) {

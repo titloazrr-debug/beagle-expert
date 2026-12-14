@@ -152,6 +152,10 @@ const FICHE_SLUG_TO_IMAGE: Record<string, BeagleImageKey> = {
   "histoire-standard": "histoire",
   "esperance-de-vie": "esperance",
   "jouets-beagle-destructeur": "jouets",
+  // Pas de photo dédiée : on réutilise une image déjà cadrée.
+  "poids-taille-beagle": "histoire",
+  "prix-chiot-beagle": "budget",
+  "bois-de-cerf-beagle": "jouets",
 };
 
 const CATEGORY_TO_IMAGE: Record<string, BeagleImageKey> = {
