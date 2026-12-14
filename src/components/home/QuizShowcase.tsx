@@ -28,7 +28,7 @@ const HOME_COPY: Record<
   "collier-gps": {
     badge: "Priorité fugue",
     pitch:
-      "Une odeur, et le Beagle peut disparaître. Quiz GPS : Weenect XS ou XT (marque française, vibreur), selon le rappel et le terrain.",
+      "Un GPS serait-il utile à votre Beagle ? Le quiz donne d’abord un verdict, puis compare Weenect XS et XT si besoin.",
     cta: "Trouver le GPS anti-fugue",
   },
   "harnais-beagle": {

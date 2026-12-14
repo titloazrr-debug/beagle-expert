@@ -333,7 +333,7 @@ export function WalkingQuizResult({
                     })
                   }
                 >
-                  Quel GPS pour mon Beagle ?
+                  Mon Beagle a-t-il besoin d’un GPS ?
                   <ArrowRight className="size-5" aria-hidden />
                 </Link>
               </Button>
@@ -508,7 +508,7 @@ export function WalkingQuizResult({
             {
               href: "/quiz/collier-gps",
               emoji: "📡",
-              title: "Quel GPS pour mon Beagle ?",
+              title: "Mon Beagle a-t-il besoin d’un GPS ?",
             },
             {
               href: "/quiz/jouets-occupation",

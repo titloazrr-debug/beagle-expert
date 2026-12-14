@@ -23,7 +23,6 @@ import { isWalkingQuizSlug, WALKING_FAQ } from "@/lib/walking-quiz";
 import { InsuranceQuizFaq } from "@/components/insurance/InsuranceQuizFaq";
 import { FoodQuizFaq } from "@/components/food/FoodQuizFaq";
 import { WalkingQuizFaq } from "@/components/walking/WalkingQuizFaq";
-import { WeenectPartnerOffer } from "@/components/partners/WeenectPartnerOffer";
 import { cn } from "@/lib/utils";
 
 interface PageProps {
@@ -242,17 +241,6 @@ export default async function QuizPage({ params }: PageProps) {
             slug === "pret-a-adopter" ? alternativeBreeds : []
           }
         />
-
-        {(slug === "collier-gps" || walking) && (
-          <div
-            className={cn(
-              "mx-auto mt-10",
-              specialized ? "max-w-3xl" : "max-w-2xl"
-            )}
-          >
-            <WeenectPartnerOffer />
-          </div>
-        )}
 
         {insurance && (
           <div className="mx-auto mt-12 max-w-3xl">

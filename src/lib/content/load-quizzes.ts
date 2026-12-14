@@ -4,6 +4,7 @@ import fs from "fs";
 import path from "path";
 import type { Product, Quiz, QuizQuestion, QuizResultProfile } from "@/types";
 import { QUIZZES_DIR } from "@/lib/content/paths";
+import { GPS_QUIZ_SLUG } from "@/lib/gps-quiz";
 import { mentionsTractive } from "@/lib/mentions-tractive";
 import {
   getAllProducts,
@@ -49,9 +50,11 @@ function withoutTractive(ids: string[] | undefined): string[] {
 function readQuizFile(filePath: string): Quiz {
   const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as RawQuizFile;
   const ids = withoutTractive(collectProductIds(raw));
-  const products = (ids.length > 0 ? getProductsByIds(ids) : getAllProducts()).filter(
-    (product) => !mentionsTractive(product.id, product.name)
-  );
+  const products = raw.slug === GPS_QUIZ_SLUG
+    ? []
+    : (ids.length > 0 ? getProductsByIds(ids) : getAllProducts()).filter(
+        (product) => !mentionsTractive(product.id, product.name)
+      );
 
   return {
     slug: raw.slug,

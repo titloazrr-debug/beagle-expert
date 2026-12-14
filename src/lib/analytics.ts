@@ -115,3 +115,22 @@ export const WalkingAnalytics = {
     }),
   restart: () => trackEvent("walking_quiz_restart"),
 };
+
+/** Pas de réponses individuelles ni d’URL de provenance dans les événements. */
+export const GpsAnalytics = {
+  view: () => {
+    let googleReferrer = false;
+    try {
+      googleReferrer = /^(www\.)?google\.(fr|com)$/.test(new URL(document.referrer).hostname);
+    } catch {
+      // Navigation directe ou referrer indisponible.
+    }
+    trackEvent("gps_quiz_view", { google_referrer: googleReferrer });
+  },
+  start: () => trackEvent("gps_quiz_start"),
+  resultView: (verdict: "optional" | "useful") =>
+    trackEvent("gps_quiz_result_view", { verdict }),
+  affiliateClick: (model: "xs" | "xt") =>
+    trackEvent("gps_quiz_affiliate_click", { model }),
+  restart: () => trackEvent("gps_quiz_restart"),
+};

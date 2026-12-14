@@ -46,7 +46,7 @@ const featuredQuizzes = [
     e: "📡",
     t: "Fugue, Rappel & GPS",
     d: "Sécurité promenade, longe, traceur",
-    href: "/quiz/collier-gps",
+    href: "/fiche/education-comportement",
     badge: "Sécurité",
   },
 ];
@@ -155,9 +155,9 @@ export function Hero() {
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg" className="min-h-11 sm:min-h-12">
-            <Link href="/quiz/collier-gps">
+            <Link href="/fiche/education-comportement">
               <Zap className="size-4 sm:size-5" aria-hidden />
-              Quiz GPS &amp; anti-fugue
+              Fugue et rappel : le guide
             </Link>
           </Button>
         </div>

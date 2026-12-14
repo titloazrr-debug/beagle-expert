@@ -178,14 +178,14 @@ export default function ParOuCommencerPage() {
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
             Si votre Beagle est déjà là : commencez par la{" "}
             <strong className="font-semibold text-foreground">fugue et le rappel</strong>{" "}
-            (quiz GPS ou fiche éducation). Si vous hésitez encore à adopter : le
+            avec le guide éducation. Si vous hésitez encore à adopter : le
             quiz « Suis-je prêt ? » croise mode de vie, absences et capacité à
             gérer un chien de piste.
           </p>
           <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
             <Button asChild size="lg">
-              <Link href="/quiz/collier-gps">
-                Quiz GPS anti-fugue
+              <Link href="/fiche/education-comportement">
+                Fugue et rappel : par où commencer
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
             </Button>
