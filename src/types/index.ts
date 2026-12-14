@@ -45,6 +45,16 @@ export interface FicheSection {
     title?: string;
     text: string;
   };
+  /**
+   * Encadrés « Pour aller plus loin », dans l'ordre du markdown.
+   * Le texte conserve les liens markdown pour InlineText.
+   */
+  furtherReading?: Array<{
+    title: string;
+    text: string;
+    /** Vrai si l'encadré précède le Point clé / Attention / Bon à savoir de la section. */
+    beforeAttention: boolean;
+  }>;
   productIds?: string[];
   /** Lignes CTA produit brutes (si non résolues en productIds) */
   ctaLines?: string[];

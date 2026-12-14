@@ -1,4 +1,4 @@
-import { AlertTriangle, Lightbulb, Info } from "lucide-react";
+import { AlertTriangle, BookOpen, Lightbulb, Info } from "lucide-react";
 import { InlineText } from "@/components/InlineText";
 import { cn } from "@/lib/utils";
 
@@ -28,6 +28,15 @@ function variantFromTitle(title: string) {
       Icon: Lightbulb,
     };
   }
+  if (t.includes("pour aller plus loin")) {
+    return {
+      box: "border-border bg-secondary/80 shadow-sm",
+      iconWrap: "bg-card text-accent ring-2 ring-border",
+      title: "text-accent",
+      body: "text-foreground",
+      Icon: BookOpen,
+    };
+  }
   return {
     box: "border-sky-700/30 bg-sky-100 shadow-sm",
     iconWrap: "bg-sky-200 text-sky-950 ring-2 ring-sky-300/70",
@@ -53,6 +62,11 @@ export function AttentionBox({
         className
       )}
       role="note"
+      data-callout={
+        title.toLowerCase().includes("pour aller plus loin")
+          ? "pour-aller-plus-loin"
+          : undefined
+      }
     >
       <span
         className={cn(
