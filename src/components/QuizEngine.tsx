@@ -23,6 +23,7 @@ import {
 import { isInsuranceQuizSlug } from "@/lib/compliance";
 import {
   FoodAnalytics,
+  GpsAnalytics,
   InsuranceAnalytics,
   WalkingAnalytics,
 } from "@/lib/analytics";
@@ -40,7 +41,8 @@ import {
 import { ProgressBar } from "@/components/ProgressBar";
 import { ProductCard } from "@/components/ProductCard";
 import { EmailCaptureModal } from "@/components/EmailCaptureModal";
-import { SocialProof } from "@/components/SocialProof";
+import { GpsQuizResult } from "@/components/GpsQuizResult";
+import { buildGpsResult, GPS_QUIZ_SLUG } from "@/lib/gps-quiz";
 import { AlternativeBreedsSection } from "@/components/AlternativeBreedsSection";
 import { InsuranceQuizResult } from "@/components/insurance/InsuranceQuizResult";
 import { FoodQuizResult } from "@/components/food/FoodQuizResult";
@@ -64,17 +66,6 @@ type Phase = "intro" | "questions" | "result";
 type AnswerMap = Record<string, string | string[]>;
 
 const MULTI_EXCLUSIVE = new Set(["health-none", "health-nsp", "eq-none"]);
-
-function computeAffinityPercent(
-  scores: Record<string, number>,
-  profileTags: string[]
-): number {
-  const tagScore = profileTags.reduce((s, t) => s + (scores[t] ?? 0), 0);
-  const total = Object.values(scores).reduce((a, b) => a + b, 0);
-  if (total <= 0) return 72;
-  const ratio = tagScore / total;
-  return Math.min(98, Math.max(42, Math.round(ratio * 100)));
-}
 
 function hasAnswer(value: string | string[] | undefined): boolean {
   if (value === undefined) return false;
@@ -109,9 +100,11 @@ export function QuizEngine({
   const isInsurance = isInsuranceQuizSlug(quiz.slug);
   const isFood = isFoodQuizSlug(quiz.slug);
   const isWalking = isWalkingQuizSlug(quiz.slug);
+  const isGps = quiz.slug === GPS_QUIZ_SLUG;
   const isSpecialized = isInsurance || isFood || isWalking;
 
   useEffect(() => {
+    if (isGps) return;
     let cancelled = false;
     fetch("/api/leads")
       .then((r) => (r.ok ? r.json() : { enabled: false }))
@@ -124,32 +117,34 @@ export function QuizEngine({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [isGps]);
 
   useEffect(() => {
     if (isInsurance) InsuranceAnalytics.view();
     if (isFood) FoodAnalytics.view();
     if (isWalking) WalkingAnalytics.view();
-  }, [isInsurance, isFood, isWalking]);
+    if (isGps) GpsAnalytics.view();
+  }, [isInsurance, isFood, isWalking, isGps]);
 
   const total = quiz.questions.length;
   const question = quiz.questions[step];
   const isMulti = question?.type === "multi";
   const selected = question ? answers[question.id] : undefined;
   const canProceed = hasAnswer(selected);
+  const gpsCanFinish = isGps && question?.id === "rappel" && canProceed
+    && buildGpsResult(flattenAnswers(answers)).verdict === "optional";
   const progressValue =
     phase === "result" ? total : phase === "intro" ? 0 : step + 1;
   const progressMax = total;
 
   const result = useMemo(() => {
-    if (phase !== "result" || isFood || isWalking) return null;
+    if (phase !== "result" || isFood || isWalking || isGps) return null;
     const flat = flattenAnswers(answers);
     const scores = aggregateScores(quiz, flat);
     const { profile, matchScore } = isInsurance
       ? pickInsuranceResultProfile(quiz, flat)
       : pickResultProfile(quiz, scores);
     const reasons: string[] = [...profile.reasons];
-    const affinity = computeAffinityPercent(scores, profile.tags);
 
     let recommendedProducts;
 
@@ -199,11 +194,10 @@ export function QuizEngine({
       profile,
       matchScore,
       scores,
-      affinity,
       recommendedProducts,
       showAlternativeBreeds,
     };
-  }, [phase, answers, quiz, isInsurance, isFood, isWalking]);
+  }, [phase, answers, quiz, isInsurance, isFood, isWalking, isGps]);
 
   function selectOption(optionId: string) {
     if (!question) return;
@@ -254,10 +248,11 @@ export function QuizEngine({
       if (isInsurance) InsuranceAnalytics.start();
       if (isFood) FoodAnalytics.start();
       if (isWalking) WalkingAnalytics.start();
+      if (isGps) GpsAnalytics.start();
       return;
     }
     if (!canProceed) return;
-    if (step < total - 1) {
+    if (step < total - 1 && !gpsCanFinish) {
       setDirection(1);
       setStep((s) => s + 1);
     } else {
@@ -294,6 +289,7 @@ export function QuizEngine({
   function restart() {
     if (isFood) FoodAnalytics.restart();
     if (isWalking) WalkingAnalytics.restart();
+    if (isGps) GpsAnalytics.restart();
     setPhase("intro");
     setStep(0);
     setAnswers({});
@@ -385,7 +381,7 @@ export function QuizEngine({
                     carences, exclusions).
                   </p>
                 )}
-                {quiz.slug === "collier-gps" && (
+                {isGps && (
                   <p className="mt-3 text-sm leading-relaxed text-foreground/85">
                     <Link
                       href="/fiche/collier-gps-beagle"
@@ -398,13 +394,13 @@ export function QuizEngine({
                 )}
                 <ul className="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-muted-foreground">
                   <li className="rounded-full bg-card px-3 py-1.5 shadow-sm ring-1 ring-border">
-                    {total} questions
+                    {isGps ? "3 à 4" : total} questions
                   </li>
                   <li className="rounded-full bg-card px-3 py-1.5 shadow-sm ring-1 ring-border">
                     ~{quiz.estimatedMinutes} min
                   </li>
                   <li className="rounded-full bg-card px-3 py-1.5 shadow-sm ring-1 ring-border">
-                    {isWalking
+                    {isWalking || isGps
                       ? "Aucun email demandé"
                       : isInsurance || isFood
                         ? "Email facultatif"
@@ -527,7 +523,7 @@ export function QuizEngine({
                     type="button"
                     className="min-h-11"
                   >
-                    {step === total - 1
+                    {step === total - 1 || gpsCanFinish
                       ? quiz.ctaLabel ?? "Voir mon résultat"
                       : "Suivant"}
                     <ArrowRight className="size-4" aria-hidden />
@@ -659,6 +655,16 @@ export function QuizEngine({
           </motion.div>
         )}
 
+        {phase === "result" && isGps && (
+          <motion.div
+            key="result-gps"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+          >
+            <GpsQuizResult answers={flattenAnswers(answers)} onRestart={restart} />
+          </motion.div>
+        )}
+
         {phase === "result" && result && !isInsurance && !isFood && !isWalking && (
           <motion.div
             key="result"
@@ -670,25 +676,13 @@ export function QuizEngine({
             {/* Score + conclusion citables (agent-first) */}
             <Card className="overflow-hidden border-primary/25 shadow-[var(--shadow-soft)]">
               <div className="bg-gradient-to-br from-primary via-primary to-primary-hover px-6 py-8 sm:px-8">
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
-                      <Trophy className="size-3.5" aria-hidden />
-                      Résultat personnalisé
-                    </p>
-                    <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-balance text-white sm:text-3xl">
-                      {result.profile.title}
-                    </h2>
-                  </div>
-                  <div className="flex size-24 shrink-0 flex-col items-center justify-center rounded-3xl bg-white/15 text-center shadow-inner ring-2 ring-white/20">
-                    <span className="text-3xl font-extrabold tabular-nums text-white">
-                      {result.affinity}
-                    </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-wide text-white/90">
-                      affinité
-                    </span>
-                  </div>
-                </div>
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+                  <Trophy className="size-3.5" aria-hidden />
+                  Résultat personnalisé
+                </p>
+                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-balance text-white sm:text-3xl">
+                  {result.profile.title}
+                </h2>
               </div>
 
               <div className="space-y-4 bg-card px-6 py-6 sm:px-8">
@@ -717,8 +711,6 @@ export function QuizEngine({
             {result.showAlternativeBreeds && alternativeBreeds.length > 0 && (
               <AlternativeBreedsSection breeds={alternativeBreeds} />
             )}
-
-            <SocialProof className="mt-4" />
 
             {/* Produits — bloc conversion mis en avant */}
             <div className="rounded-3xl border-2 border-accent/35 bg-gradient-to-b from-accent/10 via-card to-card p-5 shadow-lg shadow-accent/10 sm:p-6">
