@@ -156,6 +156,8 @@ const FICHE_SLUG_TO_IMAGE: Record<string, BeagleImageKey> = {
   "poids-taille-beagle": "histoire",
   "prix-chiot-beagle": "budget",
   "bois-de-cerf-beagle": "jouets",
+  "beagle-tire-en-laisse": "education",
+  "jeux-interieur-beagle": "jouets",
 };
 
 const CATEGORY_TO_IMAGE: Record<string, BeagleImageKey> = {

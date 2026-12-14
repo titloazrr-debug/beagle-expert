@@ -587,5 +587,38 @@
       "Le test de l’ongle décrit dans la fiche reste le bon réflexe"
     ],
     "bestFor": "Un Beagle adulte qui mâche doucement, et seulement sous surveillance."
+  },
+  {
+    "id": "tapis-lechage",
+    "name": "Tapis de léchage souple Ø 28 cm",
+    "category": "jouet",
+    "shortDescription": "Tapis rond en TPE, 28 cm de diamètre, pour étaler une préparation. À utiliser sous surveillance.",
+    "recommendation": "Le tapis de léchage souple (Ø 28 cm, en TPE) se garnit de pâtée ou d'une préparation adaptée. La matière souple est prévue pour ménager la bouche et les gencives. Ce n'est pas un jouet à mâcher : restez à côté et retirez-le s'il commence à être rongé.",
+    "affiliateUrl": "https://www.zoomalia.com/animalerie/tapis-de-lechage-souple-p-124087.html",
+    "ctaLabel": "Voir le tapis de léchage sur Zoomalia",
+    "imageEmoji": "👅",
+    "badge": "Moment calme",
+    "tags": [
+      "lechage",
+      "flair",
+      "jouet",
+      "occupation",
+      "education"
+    ],
+    "categories": [
+      "education",
+      "jouets"
+    ],
+    "advantages": [
+      "Matière souple en TPE, prévue pour ménager la bouche et les gencives",
+      "On y étale une préparation : le chien lèche au lieu d'avaler d'un coup",
+      "Format rond de 28 cm de diamètre"
+    ],
+    "disadvantages": [
+      "À retirer s'il commence à être mâché",
+      "La nourriture étalée compte dans la ration du jour",
+      "Sous surveillance, pas en libre accès"
+    ],
+    "bestFor": "Un Beagle à occuper calmement à l'intérieur, pendant que vous restez à côté."
   }
 ]
