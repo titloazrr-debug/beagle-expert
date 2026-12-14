@@ -15,6 +15,10 @@ const FICHE_PRIORITY: Record<string, number> = {
   "esperance-de-vie": 0.95,
   "assurance-chien-beagle": 0.9,
   "collier-gps-beagle": 0.95,
+  "harnais-anti-evasion-beagle": 0.9,
+  "poids-taille-beagle": 0.85,
+  "prix-chiot-beagle": 0.85,
+  "bois-de-cerf-beagle": 0.85,
 };
 
 /**
@@ -23,9 +27,9 @@ const FICHE_PRIORITY: Record<string, number> = {
  * Dates = dernier commit de contenu de chaque page, au format AAAA-MM-JJ.
  */
 const STATIC_LASTMOD: Record<string, string> = {
-  "/": "2026-10-19",
+  "/": "2026-12-07",
   "/par-ou-commencer": "2026-10-19",
-  "/fiches": "2026-08-06",
+  "/fiches": "2026-12-07",
   "/quizzes": "2026-10-19",
   "/mentions-legales": "2026-08-07",
   "/politique-de-confidentialite": "2026-08-06",

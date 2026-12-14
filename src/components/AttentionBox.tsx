@@ -1,5 +1,5 @@
 import { AlertTriangle, Lightbulb, Info } from "lucide-react";
-import { InlineMarkdown } from "@/components/InlineMarkdown";
+import { InlineText } from "@/components/InlineText";
 import { cn } from "@/lib/utils";
 
 interface AttentionBoxProps {
@@ -78,7 +78,7 @@ export function AttentionBox({
             v.body
           )}
         >
-          <InlineMarkdown text={text} />
+          <InlineText text={text} />
         </p>
       </div>
     </aside>
