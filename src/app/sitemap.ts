@@ -15,6 +15,7 @@ const FICHE_PRIORITY: Record<string, number> = {
   "esperance-de-vie": 0.95,
   "assurance-chien-beagle": 0.9,
   "collier-gps-beagle": 0.95,
+  "harnais-anti-evasion-beagle": 0.9,
   "poids-taille-beagle": 0.85,
   "prix-chiot-beagle": 0.85,
   "bois-de-cerf-beagle": 0.85,
