@@ -68,6 +68,24 @@ export default async function QuizPage({ params }: PageProps) {
         if (a.slug === "jouets-beagle-destructeur") return -1;
         if (b.slug === "jouets-beagle-destructeur") return 1;
       }
+      // Les fiches ajoutées ensuite restent après les fiches déjà listées,
+      // pour ne pas en évincer une du bloc de quatre.
+      const legacy = new Set([
+        "alimentation",
+        "assurance-chien-beagle",
+        "budget-equipement",
+        "collier-gps-beagle",
+        "education-comportement",
+        "esperance-de-vie",
+        "histoire-standard",
+        "jouets-beagle-destructeur",
+        "sante",
+        "soins-entretien",
+        "solitude-aboiements-destruction",
+      ]);
+      const aNew = legacy.has(a.slug) ? 0 : 1;
+      const bNew = legacy.has(b.slug) ? 0 : 1;
+      if (aNew !== bNew) return aNew - bNew;
       return 0;
     })
     .slice(0, 4)

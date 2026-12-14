@@ -17,6 +17,7 @@ import { getProductsByIds } from "@/data/products";
 import { getComparisonsForFiche } from "@/lib/content/load-comparisons";
 import { getComparisonTablesForFiche } from "@/data/comparisons";
 import { AttentionBox } from "@/components/AttentionBox";
+import { InlineText } from "@/components/InlineText";
 import { SummaryBox } from "@/components/SummaryBox";
 import { ProductCard } from "@/components/ProductCard";
 import { isMissingOutboundUrl } from "@/lib/outbound-link";
@@ -50,31 +51,6 @@ import { cn } from "@/lib/utils";
 import { getTenant } from "@/lib/tenant";
 import { SelectionFreshness } from "@/components/SelectionFreshness";
 import { annualSelectionHeadline } from "@/lib/selection-year";
-
-function InlineText({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
-  return parts.map((part, i) => {
-    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (link) {
-      const href = link[2];
-      if (href.startsWith("/")) {
-        return (
-          <Link
-            key={i}
-            href={href}
-            className="font-semibold text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary"
-          >
-            {link[1]}
-          </Link>
-        );
-      }
-      return <span key={i}>{link[1]}</span>;
-    }
-    const bold = part.match(/^\*\*([^*]+)\*\*$/);
-    if (bold) return <strong key={i}>{bold[1]}</strong>;
-    return <span key={i}>{part}</span>;
-  });
-}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -369,7 +345,9 @@ export default async function FichePage({ params }: PageProps) {
                           className="mt-2.5 size-2 shrink-0 rounded-full bg-primary"
                           aria-hidden
                         />
-                        <span>{bullet}</span>
+                        <span>
+                          <InlineText text={bullet} />
+                        </span>
                       </li>
                     ))}
                   </ul>
